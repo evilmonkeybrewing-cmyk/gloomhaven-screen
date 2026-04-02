@@ -1,0 +1,643 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parch: #f5efe0;
+    --parch-dark: #e8dcc4;
+    --ink: #1a130a;
+    --ink-mid: #3d2b1a;
+    --ink-muted: #6b4f35;
+    --gold: #8a6820;
+    --gold-light: #b8922e;
+    --red: #7a1f1f;
+    --green: #1a4a1a;
+    --blue: #1a2f5a;
+    --section-bg: rgba(255,255,255,0.35);
+    --border: rgba(138, 104, 32, 0.35);
+    --border-strong: rgba(138, 104, 32, 0.65);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --parch: #1c1510;
+      --parch-dark: #130f0a;
+      --ink: #e8dcc4;
+      --ink-mid: #c4a97a;
+      --ink-muted: #9a7a55;
+      --gold: #c4a040;
+      --gold-light: #d4b050;
+      --red: #c44040;
+      --green: #40a040;
+      --blue: #4080c0;
+      --section-bg: rgba(0,0,0,0.25);
+      --border: rgba(180, 140, 50, 0.25);
+      --border-strong: rgba(180, 140, 50, 0.55);
+    }
+  }
+
+  body { background: var(--parch); color: var(--ink); font-family: 'Crimson Pro', Georgia, serif; }
+
+  .screen { padding: 12px; max-width: 1200px; margin: 0 auto; }
+
+  .screen-header {
+    text-align: center;
+    padding: 10px 0 12px;
+    border-bottom: 2px solid var(--border-strong);
+    margin-bottom: 12px;
+  }
+  .screen-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .screen-header p {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    background: var(--section-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  .tab-btn:hover { color: var(--gold); border-color: var(--gold); }
+  .tab-btn.active { background: var(--gold); color: var(--parch); border-color: var(--gold); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .col-grid { display: grid; gap: 10px; }
+  .cols-2 { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .card {
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+
+  .rule-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 3px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+    gap: 8px;
+  }
+  .rule-row:last-child { border-bottom: none; }
+  .rule-label { color: var(--ink-mid); font-weight: 500; flex-shrink: 0; }
+  .rule-val { color: var(--ink); text-align: right; font-size: 12.5px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.3px;
+  }
+  .badge-red { background: var(--red); color: #f5e0d0; }
+  .badge-green { background: var(--green); color: #d0f0d0; }
+  .badge-blue { background: var(--blue); color: #d0e0f5; }
+  .badge-gold { background: var(--gold); color: var(--parch); }
+
+  .condition-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .cond-item {
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: var(--parch-dark);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .cond-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .cond-desc { color: var(--ink-mid); line-height: 1.3; font-size: 11.5px; }
+
+  .step-list { list-style: none; }
+  .step-list li {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+    align-items: flex-start;
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--parch);
+    background: var(--gold);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .modifier-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+  }
+  .modifier-row:last-child { border-bottom: none; }
+  .mod-val {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 36px;
+    text-align: center;
+  }
+  .mod-val.pos { color: var(--green); }
+  .mod-val.neg { color: var(--red); }
+  .mod-val.neu { color: var(--ink-muted); }
+  .mod-qty { color: var(--ink-muted); font-size: 12px; }
+  .mod-note { color: var(--ink-mid); font-size: 12px; text-align: right; }
+
+  .terrain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .terrain-item {
+    font-size: 12.5px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 3px solid var(--border-strong);
+    background: var(--parch-dark);
+  }
+  .terrain-name { font-weight: 600; color: var(--gold-light); font-size: 12px; font-family: 'Cinzel', serif; }
+  .terrain-rule { color: var(--ink-mid); font-size: 11.5px; margin-top: 1px; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 8px 0;
+  }
+
+  .note {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .initiative-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .initiative-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    text-align: left;
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .initiative-table td {
+    padding: 4px 6px;
+    border-bottom: 1px dashed var(--border);
+    color: var(--ink-mid);
+    vertical-align: top;
+  }
+  .initiative-table tr:last-child td { border-bottom: none; }
+
+  .highlight-box {
+    background: var(--parch-dark);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 13px;
+    color: var(--ink-mid);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .highlight-box strong { color: var(--gold-light); font-weight: 600; }
+
+  .xp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  .xp-item {
+    text-align: center;
+    padding: 5px;
+    background: var(--parch-dark);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .xp-trigger { font-size: 11px; color: var(--ink-muted); }
+  .xp-amount { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; color: var(--gold); }
+
+  .el-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .el-chip {
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--ink-mid);
+    background: var(--parch-dark);
+    font-weight: 500;
+  }
+
+  @media (max-width: 700px) {
+    .cols-3 { grid-template-columns: 1fr 1fr; }
+    .cols-4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+    .condition-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="screen">
+  <div class="screen-header">
+    <h1>Gloomhaven &mdash; Host Reference Screen</h1>
+    <p>Quick rules, conditions, monsters, and round structure &mdash; for the host at a glance</p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="panels"></div>
+</div>
+
+<script>
+const data = {
+  tabs: [
+    { id: 'round', label: 'Round Structure' },
+    { id: 'combat', label: 'Combat' },
+    { id: 'conditions', label: 'Conditions' },
+    { id: 'monsters', label: 'Monsters' },
+    { id: 'modifiers', label: 'Modifier Deck' },
+    { id: 'elements', label: 'Elements & Looting' },
+    { id: 'scenario', label: 'Scenario & Rewards' },
+  ],
+  panels: {
+    round: `
+      <div class="col-grid cols-3">
+        <div class="card">
+          <h3>Round Phases</h3>
+          <ul class="step-list">
+            <li><span class="step-num">1</span><span><strong>Card Selection</strong> — Each player secretly selects 2 action cards face-down. Cannot communicate card numbers.</span></li>
+            <li><span class="step-num">2</span><span><strong>Reveal Initiative</strong> — All players flip top cards. Reveal monster ability cards.</span></li>
+            <li><span class="step-num">3</span><span><strong>Determine Order</strong> — Lowest initiative goes first. Ties: players before monsters; among monsters, ties broken by standee #.</span></li>
+            <li><span class="step-num">4</span><span><strong>Character Turns</strong> — Perform top action of one card, bottom of the other (or either for a move+attack).</span></li>
+            <li><span class="step-num">5</span><span><strong>Monster Turns</strong> — Each monster type acts per ability card, focused on nearest enemy.</span></li>
+            <li><span class="step-num">6</span><span><strong>End of Round</strong> — Refresh spent items, advance elements, handle long rests if applicable.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Character Turn Options</h3>
+          <ul class="step-list">
+            <li><span class="step-num">A</span><span><strong>Two-Card Action</strong> — Top of one card + bottom of another. Perform in any order.</span></li>
+            <li><span class="step-num">B</span><span><strong>Long Rest</strong> (initiative 99) — Recover all discarded cards (lose 1), refresh spent items, heal 2 HP. Taken at end of round.</span></li>
+            <li><span class="step-num">C</span><span><strong>Short Rest</strong> (between rounds) — Recover 1 random discarded card, lose it. Repeat with penalty until you keep one. Can do anytime.</span></li>
+          </ul>
+          <div class="highlight-box"><strong>Exhaustion:</strong> Triggered when a player has no cards to play (can't 2 in hand + 2 on table) OR drops to 0 HP. Remove from scenario.</div>
+        </div>
+        <div class="card">
+          <h3>Action Anatomy</h3>
+          <div class="rule-row"><span class="rule-label">Move X</span><span class="rule-val">Move up to X hexes along a path</span></div>
+          <div class="rule-row"><span class="rule-label">Attack X</span><span class="rule-val">Deal X damage to target (minus shields)</span></div>
+          <div class="rule-row"><span class="rule-label">Range X</span><span class="rule-val">Can target enemies within X hexes</span></div>
+          <div class="rule-row"><span class="rule-label">Area of Effect</span><span class="rule-val">Shown on card, all shown hexes affected</span></div>
+          <div class="rule-row"><span class="rule-label">Retaliate X</span><span class="rule-val">Deal X dmg after being attacked (same turn)</span></div>
+          <div class="rule-row"><span class="rule-label">Pierce X</span><span class="rule-val">Ignore X points of Shield</span></div>
+          <div class="rule-row"><span class="rule-label">Target X</span><span class="rule-val">Can attack X different enemies per action</span></div>
+          <div class="rule-row"><span class="rule-label">Jump</span><span class="rule-val">Ignore all obstacles + enemies in path</span></div>
+          <div class="rule-row"><span class="rule-label">Flying</span><span class="rule-val">Ignore terrain; still must end on valid hex</span></div>
+          <hr class="divider">
+          <div class="rule-row"><span class="rule-label">Spent card</span><span class="rule-val">Flipped; needs long rest to recover</span></div>
+          <div class="rule-row"><span class="rule-label">Lost card</span><span class="rule-val">Removed for scenario (burn icon)</span></div>
+        </div>
+      </div>
+    `,
+    combat: `
+      <div class="col-grid cols-3">
+        <div class="card">
+          <h3>Attack Sequence</h3>
+          <ul class="step-list">
+            <li><span class="step-num">1</span><span>Choose target (nearest, unless specified)</span></li>
+            <li><span class="step-num">2</span><span>Draw attack modifier card</span></li>
+            <li><span class="step-num">3</span><span>Apply modifier to base attack value</span></li>
+            <li><span class="step-num">4</span><span>Subtract target's Shield value</span></li>
+            <li><span class="step-num">5</span><span>Apply remaining damage to target HP</span></li>
+          </ul>
+          <hr class="divider">
+          <div class="rule-row"><span class="rule-label">Line of sight</span><span class="rule-val">Draw line from any corner of attacker's hex to any corner of target's hex. Must not pass through walls.</span></div>
+          <div class="rule-row"><span class="rule-label">Adjacent</span><span class="rule-val">Sharing an edge (not diagonal). Required for melee.</span></div>
+          <div class="rule-row"><span class="rule-label">Disadvantage</span><span class="rule-val">Draw 2 modifier cards, use worse result</span></div>
+          <div class="rule-row"><span class="rule-label">Advantage</span><span class="rule-val">Draw 2 modifier cards, use better result</span></div>
+        </div>
+        <div class="card">
+          <h3>Damage & Healing</h3>
+          <div class="rule-row"><span class="rule-label">Min damage</span><span class="rule-val">Always at least 1 after Shield</span></div>
+          <div class="rule-row"><span class="rule-label">Shield X</span><span class="rule-val">Reduce any attack damage by X</span></div>
+          <div class="rule-row"><span class="rule-label">Heal X</span><span class="rule-val">Restore X HP; also removes Wound & Poison</span></div>
+          <div class="rule-row"><span class="rule-label">Wound</span><span class="rule-val">-1 HP at start of target's turn each round</span></div>
+          <div class="rule-row"><span class="rule-label">Poison</span><span class="rule-val">All heals on target have no effect</span></div>
+          <div class="rule-row"><span class="rule-label">Bless</span><span class="rule-val">Draw modifier, also draw extra, take best</span></div>
+          <div class="rule-row"><span class="rule-label">Curse</span><span class="rule-val">Add null card to target's modifier deck</span></div>
+          <hr class="divider">
+          <div class="highlight-box"><strong>Death:</strong> Monster dies at 0 HP — remove from board, place loot token if applicable. Character at 0 HP becomes exhausted.</div>
+        </div>
+        <div class="card">
+          <h3>Push, Pull & Summons</h3>
+          <div class="rule-row"><span class="rule-label">Push X</span><span class="rule-val">Move target X hexes directly away from attacker</span></div>
+          <div class="rule-row"><span class="rule-label">Pull X</span><span class="rule-val">Move target X hexes directly toward attacker</span></div>
+          <div class="rule-row"><span class="rule-label">Knockback</span><span class="rule-val">Into obstacles: take 1 dmg per extra hex</span></div>
+          <div class="rule-row"><span class="rule-label">Muddle</span><span class="rule-val">Target attacks with Disadvantage until cleared</span></div>
+          <div class="rule-row"><span class="rule-label">Summons</span><span class="rule-val">Placed adjacent, act on player's initiative +0</span></div>
+          <div class="rule-row"><span class="rule-label">Summon target</span><span class="rule-val">Focuses on nearest enemy like monsters</span></div>
+          <hr class="divider">
+          <div class="rule-row"><span class="rule-label">Strengthen</span><span class="rule-val">Next attack has Advantage</span></div>
+          <div class="rule-row"><span class="rule-label">Disarm</span><span class="rule-val">Cannot perform any attack this round</span></div>
+          <div class="rule-row"><span class="rule-label">Stun</span><span class="rule-val">Skips turn entirely; cleared at end of round</span></div>
+          <div class="rule-row"><span class="rule-label">Immobilize</span><span class="rule-val">Cannot move; cleared at end of round</span></div>
+        </div>
+      </div>
+    `,
+    conditions: `
+      <div class="col-grid cols-2">
+        <div class="card">
+          <h3>Negative Conditions</h3>
+          <div class="condition-grid">
+            <div class="cond-item"><span class="cond-name">Poison</span><span class="cond-desc">All heals on this figure have no effect. Lasts until healed (heal still triggers removal).</span></div>
+            <div class="cond-item"><span class="cond-name">Wound</span><span class="cond-desc">Lose 1 HP at the start of this figure's turn each round. Lasts until healed.</span></div>
+            <div class="cond-item"><span class="cond-name">Immobilize</span><span class="cond-desc">Cannot perform any move actions. Cleared at end of round it's applied, then again at end of next.</span></div>
+            <div class="cond-item"><span class="cond-name">Disarm</span><span class="cond-desc">Cannot perform any attack actions. Cleared at end of round it was applied, then end of next.</span></div>
+            <div class="cond-item"><span class="cond-name">Stun</span><span class="cond-desc">Cannot perform any actions or abilities. Monsters skip their turn. Cleared at end of current round.</span></div>
+            <div class="cond-item"><span class="cond-name">Muddle</span><span class="cond-desc">All attacks performed with Disadvantage. Cleared at end of current round.</span></div>
+            <div class="cond-item"><span class="cond-name">Curse</span><span class="cond-desc">Add a null card to this figure's attack modifier deck. Not a condition — it's a deck change.</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Positive Conditions</h3>
+          <div class="condition-grid">
+            <div class="cond-item"><span class="cond-name">Invisible</span><span class="cond-desc">Cannot be targeted by enemy attacks or abilities. Monsters act as if figure is not there. Cleared at end of round.</span></div>
+            <div class="cond-item"><span class="cond-name">Strengthen</span><span class="cond-desc">All attacks performed with Advantage. Cleared at end of current round.</span></div>
+            <div class="cond-item"><span class="cond-name">Bless</span><span class="cond-desc">Add a 2x card to this figure's attack modifier deck. Not a condition — it's a deck change.</span></div>
+            <div class="cond-item"><span class="cond-name">Shield X</span><span class="cond-desc">Reduce any incoming attack damage by X. Stacks with card/item shields. Applies per attack.</span></div>
+          </div>
+          <hr class="divider">
+          <h3 style="margin-top: 8px;">Condition Timing Rules</h3>
+          <div class="rule-row"><span class="rule-label">Negative applied</span><span class="rule-val">Takes effect when applied; clears at end of next full round</span></div>
+          <div class="rule-row"><span class="rule-label">Positive applied</span><span class="rule-val">Takes effect when applied; clears at end of current round</span></div>
+          <div class="rule-row"><span class="rule-label">Stacking</span><span class="rule-val">Most conditions do NOT stack. Bless/Curse stack (multiple cards added to deck).</span></div>
+          <div class="rule-row"><span class="rule-label">Healing removes</span><span class="rule-val">Wound AND Poison cleared on any successful Heal</span></div>
+          <div class="highlight-box" style="margin-top: 8px;"><strong>Poison + Heal interaction:</strong> Heal still clears Poison, but the HP restoration is negated only while Poisoned. Once Poison is removed, future heals work normally.</div>
+        </div>
+      </div>
+    `,
+    monsters: `
+      <div class="col-grid cols-3">
+        <div class="card">
+          <h3>Monster Focus</h3>
+          <ul class="step-list">
+            <li><span class="step-num">1</span><span>Find the enemy it can attack with the <strong>least movement</strong> (can reach for melee, in range for ranged).</span></li>
+            <li><span class="step-num">2</span><span>If tied on movement: focus on the enemy with <strong>lowest initiative</strong>.</span></li>
+            <li><span class="step-num">3</span><span>Monster moves toward focus: shortest path that ends in an attack position.</span></li>
+            <li><span class="step-num">4</span><span>Ranged monsters stay at range. If forced adjacent, they still attack the focus.</span></li>
+          </ul>
+          <div class="highlight-box"><strong>No valid target?</strong> Monster moves as close as possible to focus and does nothing else that turn.</div>
+        </div>
+        <div class="card">
+          <h3>Normal vs. Elite</h3>
+          <div class="rule-row"><span class="rule-label">Normal</span><span class="rule-val">White standee, white stats on monster stat card</span></div>
+          <div class="rule-row"><span class="rule-label">Elite</span><span class="rule-val">Gold standee, yellow stats — higher HP/Atk/abilities</span></div>
+          <div class="rule-row"><span class="rule-label">Same ability card</span><span class="rule-val">All of one monster type share a single drawn ability card</span></div>
+          <div class="rule-row"><span class="rule-label">Acting order</span><span class="rule-val">Normal monsters act first within the type, then Elites</span></div>
+          <div class="rule-row"><span class="rule-label">Scaling</span><span class="rule-val">Monster stats scale with scenario level (set once at start)</span></div>
+          <hr class="divider">
+          <div class="rule-row"><span class="rule-label">Boss</span><span class="rule-val">Uses special ability cards, special rules on scenario card</span></div>
+          <div class="rule-row"><span class="rule-label">Boss HP</span><span class="rule-val">Often scales with # of players (see scenario rules)</span></div>
+          <div class="highlight-box" style="margin-top: 6px;"><strong>Spawns mid-scenario:</strong> Placed in spawn hex at start of the round's action phase. Draw ability card for spawned group immediately.</div>
+        </div>
+        <div class="card">
+          <h3>Scenario Level Guide</h3>
+          <table class="initiative-table">
+            <tr><th>Lvl</th><th>Recommended Party Level</th><th>Trap Dmg</th><th>Bonus XP / Gold</th></tr>
+            <tr><td>0</td><td>Average char level ÷ 2 (round down)</td><td>2</td><td>—</td></tr>
+            <tr><td>1</td><td>+1 from recommended</td><td>3</td><td>+1 XP / +1 Gold</td></tr>
+            <tr><td>2</td><td>+2 from recommended</td><td>4</td><td>+2 XP / +2 Gold</td></tr>
+            <tr><td>3</td><td>+3 from recommended</td><td>5</td><td>+3 XP / +3 Gold</td></tr>
+            <tr><td>4</td><td>+4 from recommended</td><td>6</td><td>+4 XP / +4 Gold</td></tr>
+            <tr><td>5</td><td>+5 from recommended</td><td>7</td><td>+5 XP / +5 Gold</td></tr>
+            <tr><td>6</td><td>+6 from recommended</td><td>8</td><td>+6 XP / +6 Gold</td></tr>
+            <tr><td>7</td><td>+7 from recommended</td><td>9</td><td>+7 XP / +7 Gold</td></tr>
+          </table>
+          <p class="note">Recommended level = average party level ÷ 2, rounded down. Players can choose any level.</p>
+        </div>
+      </div>
+    `,
+    modifiers: `
+      <div class="col-grid cols-3">
+        <div class="card">
+          <h3>Standard Modifier Deck (20 cards)</h3>
+          <div class="modifier-row"><span class="mod-val pos">+2</span><span class="mod-qty">×1</span><span class="mod-note">Standard</span></div>
+          <div class="modifier-row"><span class="mod-val pos">+1</span><span class="mod-qty">×5</span><span class="mod-note">Standard</span></div>
+          <div class="modifier-row"><span class="mod-val neu">+0</span><span class="mod-qty">×6</span><span class="mod-note">Standard</span></div>
+          <div class="modifier-row"><span class="mod-val neg">-1</span><span class="mod-qty">×5</span><span class="mod-note">Standard</span></div>
+          <div class="modifier-row"><span class="mod-val neg">-2</span><span class="mod-qty">×1</span><span class="mod-note">Standard</span></div>
+          <div class="modifier-row"><span class="mod-val pos">2×</span><span class="mod-qty">×1</span><span class="mod-note">Double damage! Shuffle after draw.</span></div>
+          <div class="modifier-row"><span class="mod-val neg">NULL</span><span class="mod-qty">×1</span><span class="mod-note">0 damage. Shuffle after draw.</span></div>
+          <hr class="divider">
+          <p class="note">Bless adds a 2× card. Curse adds a null card. Both are removed after drawn. Shuffle deck when either is drawn or at end of round if triggered.</p>
+        </div>
+        <div class="card">
+          <h3>Deck Modifications</h3>
+          <div class="rule-row"><span class="rule-label">Bless (players)</span><span class="rule-val">Add 2× card to your modifier deck</span></div>
+          <div class="rule-row"><span class="rule-label">Curse (monsters)</span><span class="rule-val">Add null card to monster modifier deck</span></div>
+          <div class="rule-row"><span class="rule-label">Curse (players)</span><span class="rule-val">Add null card to your modifier deck</span></div>
+          <div class="rule-row"><span class="rule-label">Perks</span><span class="rule-val">Class perks let you add/remove cards permanently</span></div>
+          <div class="rule-row"><span class="rule-label">Shuffle trigger</span><span class="rule-val">Draw 2× or null → shuffle before next draw</span></div>
+          <div class="rule-row"><span class="rule-label">Also shuffle when</span><span class="rule-val">Deck runs out, or at end of the round</span></div>
+          <hr class="divider">
+          <div class="highlight-box"><strong>Advantage:</strong> Draw 2 cards; apply the better modifier (rolling modifiers stack). <strong>Disadvantage:</strong> Draw 2 cards; apply the worse modifier.</div>
+        </div>
+        <div class="card">
+          <h3>Rolling Modifiers</h3>
+          <div class="rule-row"><span class="rule-label">Rolling symbol</span><span class="rule-val">Draw ANOTHER card on top of this one</span></div>
+          <div class="rule-row"><span class="rule-label">Stacking</span><span class="rule-val">Keep drawing until you get a non-rolling card</span></div>
+          <div class="rule-row"><span class="rule-label">Effect</span><span class="rule-val">All rolling bonuses apply (add/conditions) + final card</span></div>
+          <hr class="divider">
+          <h3 style="margin-top: 8px;">Advantage + Rolling Interaction</h3>
+          <ul class="step-list">
+            <li><span class="step-num">A</span><span>If either drawn card is rolling, keep drawing that chain until it ends.</span></li>
+            <li><span class="step-num">B</span><span>Then compare the two final totals; apply the better one.</span></li>
+          </ul>
+          <div class="highlight-box" style="margin-top: 6px;"><strong>Common perk cards:</strong> +1 Attack, +1 Move, Wound, Poison, Push 1, Muddle, Strengthen, Invisible, Heal — these appear as rolling cards on perk-added cards.</div>
+        </div>
+      </div>
+    `,
+    elements: `
+      <div class="col-grid cols-2">
+        <div class="card">
+          <h3>Element Tracker</h3>
+          <div class="rule-row"><span class="rule-label">Infuse</span><span class="rule-val">Set element to Strong (bright). Any ability card can infuse.</span></div>
+          <div class="rule-row"><span class="rule-label">Consume</span><span class="rule-val">Use a Strong element → move it to Waning</span></div>
+          <div class="rule-row"><span class="rule-label">Waning</span><span class="rule-val">Element still consumed-able, but weaker availability</span></div>
+          <div class="rule-row"><span class="rule-label">End of round</span><span class="rule-val">Strong → Waning → Inert (gone)</span></div>
+          <div class="rule-row"><span class="rule-label">Monsters infuse</span><span class="rule-val">Yes — monster cards can also infuse elements</span></div>
+          <div class="rule-row"><span class="rule-label">Monsters consume</span><span class="rule-val">Yes — monster cards can also consume elements</span></div>
+          <div class="el-row">
+            <span class="el-chip">🔥 Fire</span>
+            <span class="el-chip">❄ Ice</span>
+            <span class="el-chip">⚡ Lightning</span>
+            <span class="el-chip">🌿 Earth</span>
+            <span class="el-chip">💨 Wind</span>
+            <span class="el-chip">✨ Light</span>
+            <span class="el-chip">🌑 Dark</span>
+          </div>
+          <div class="highlight-box" style="margin-top: 8px;"><strong>Wild element:</strong> Some abilities consume "any element" — you choose which strong/waning element to use.</div>
+        </div>
+        <div class="card">
+          <h3>Looting & Treasure</h3>
+          <div class="rule-row"><span class="rule-label">Loot action</span><span class="rule-val">End movement on a loot token hex to collect it</span></div>
+          <div class="rule-row"><span class="rule-label">Auto-loot</span><span class="rule-val">Some cards auto-loot as part of movement</span></div>
+          <div class="rule-row"><span class="rule-label">Coins</span><span class="rule-val">Collected during scenario; converted to gold after</span></div>
+          <div class="rule-row"><span class="rule-label">Treasure chest</span><span class="rule-val">Interact (adjacent) — draw Treasure card for reward</span></div>
+          <div class="rule-row"><span class="rule-label">Coin conversion</span><span class="rule-val">Divide scenario-level coins by 2, round down = gold</span></div>
+          <hr class="divider">
+          <h3 style="margin-top: 8px;">Terrain Reference</h3>
+          <div class="terrain-grid">
+            <div class="terrain-item"><div class="terrain-name">Obstacles</div><div class="terrain-rule">Block movement & LOS. Cannot end turn here.</div></div>
+            <div class="terrain-item"><div class="terrain-name">Difficult terrain</div><div class="terrain-rule">Costs 2 movement to enter. Flying/Jump ignore.</div></div>
+            <div class="terrain-item"><div class="terrain-name">Traps</div><div class="terrain-rule">Triggered when entered. Damage = scenario level + 2. Disabled after.</div></div>
+            <div class="terrain-item"><div class="terrain-name">Hazardous terrain</div><div class="terrain-rule">Take 1 damage when ending turn here (not entering).</div></div>
+            <div class="terrain-item"><div class="terrain-name">Pressure plates</div><div class="terrain-rule">Trigger scenario event while occupied.</div></div>
+            <div class="terrain-item"><div class="terrain-name">Corridors</div><div class="terrain-rule">Open passages — do not block movement or LOS.</div></div>
+            <div class="terrain-item"><div class="terrain-name">Walls</div><div class="terrain-rule">Impassable. Block LOS completely.</div></div>
+            <div class="terrain-item"><div class="terrain-name">Empty hex</div><div class="terrain-rule">No special rules. Any figure may occupy.</div></div>
+          </div>
+        </div>
+      </div>
+    `,
+    scenario: `
+      <div class="col-grid cols-3">
+        <div class="card">
+          <h3>XP Sources</h3>
+          <div class="xp-grid">
+            <div class="xp-item"><div class="xp-trigger">Card ability (XP icon)</div><div class="xp-amount">+1</div></div>
+            <div class="xp-item"><div class="xp-trigger">Scenario completion</div><div class="xp-amount">+lvl+3</div></div>
+            <div class="xp-item"><div class="xp-trigger">Per perk check earned</div><div class="xp-amount">×10 = 1 perk</div></div>
+          </div>
+          <hr class="divider">
+          <h3 style="margin-top:8px;">Level-Up Thresholds</h3>
+          <table class="initiative-table">
+            <tr><th>Char Lvl</th><th>XP Required</th><th>HP Bonus</th></tr>
+            <tr><td>2</td><td>45</td><td>+max HP per class</td></tr>
+            <tr><td>3</td><td>95</td><td>+max HP per class</td></tr>
+            <tr><td>4</td><td>150</td><td>+max HP per class</td></tr>
+            <tr><td>5</td><td>210</td><td>+max HP per class</td></tr>
+            <tr><td>6</td><td>275</td><td>+max HP per class</td></tr>
+            <tr><td>7</td><td>345</td><td>+max HP per class</td></tr>
+            <tr><td>8</td><td>420</td><td>+max HP per class</td></tr>
+            <tr><td>9</td><td>500</td><td>+max HP per class</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Scenario Conclusion</h3>
+          <ul class="step-list">
+            <li><span class="step-num">1</span><span><strong>Success:</strong> All players gain scenario XP (level + 3). Collect gold from coins.</span></li>
+            <li><span class="step-num">2</span><span><strong>Failure:</strong> No scenario reward. Return to town; may retry or pick new scenario.</span></li>
+            <li><span class="step-num">3</span><span><strong>Rewards:</strong> Apply any gold, items, city events, or road events listed on scenario card.</span></li>
+            <li><span class="step-num">4</span><span><strong>Sticker:</strong> Place a sticker on the campaign map to unlock linked scenarios.</span></li>
+            <li><span class="step-num">5</span><span><strong>Battle goals:</strong> Each player checks their secret battle goal card — if met, earn a check mark (toward perks).</span></li>
+          </ul>
+          <div class="highlight-box" style="margin-top:6px;"><strong>City/Road events:</strong> Read event, choose option A or B, apply outcome. Road events drawn when traveling to non-linked scenario.</div>
+        </div>
+        <div class="card">
+          <h3>Gold & Shopping</h3>
+          <div class="rule-row"><span class="rule-label">Coin → Gold</span><span class="rule-val">Coins ÷ 2 (round down) = gold earned</span></div>
+          <div class="rule-row"><span class="rule-label">Sell items</span><span class="rule-val">Half purchase price, rounded down</span></div>
+          <div class="rule-row"><span class="rule-label">Buy items</span><span class="rule-val">Between scenarios only (in Gloomhaven)</span></div>
+          <div class="rule-row"><span class="rule-label">Item limit</span><span class="rule-val">Head (1), Body (1), Legs (1), 1-hand (2 or 1 two-hand), Small (2)</span></div>
+          <div class="rule-row"><span class="rule-label">Spent items</span><span class="rule-val">Flip card; refreshed at end of round (unless lost)</span></div>
+          <div class="rule-row"><span class="rule-label">Lost items</span><span class="rule-val">Removed for scenario. Recovered between scenarios.</span></div>
+          <hr class="divider">
+          <h3 style="margin-top:8px;">Prosperity & Donations</h3>
+          <div class="rule-row"><span class="rule-label">Donate to sanctuary</span><span class="rule-val">10 gold → 2 check marks for donating player</span></div>
+          <div class="rule-row"><span class="rule-label">Prosperity increase</span><span class="rule-val">Unlocks higher-level items in shop</span></div>
+          <div class="rule-row"><span class="rule-label">Prosperity track</span><span class="rule-val">Increases via scenarios, events, specific actions</span></div>
+          <div class="highlight-box" style="margin-top:6px;"><strong>Check marks:</strong> Earn 3 check marks from battle goals → gain a perk on your character sheet.</div>
+        </div>
+      </div>
+    `,
+  }
+};
+
+const tabContainer = document.getElementById('tabs');
+const panelContainer = document.getElementById('panels');
+
+data.tabs.forEach((tab, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = tab.label;
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + tab.id).classList.add('active');
+  };
+  tabContainer.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'panel' + (i === 0 ? ' active' : '');
+  panel.id = 'panel-' + tab.id;
+  panel.innerHTML = data.panels[tab.id];
+  panelContainer.appendChild(panel);
+});
+</script>
